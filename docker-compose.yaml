@@ -1,0 +1,19 @@
+# Local runs only. Production uses the manifest in infra-ansible.
+services:
+  filebrowser:
+    build: docker/filebrowser
+    image: uye-filebrowser:local
+    user: "1000:1000"
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "${FB_HOST_PORT:-127.0.0.1:8080}:8080"
+    volumes:
+      - type: bind
+        source: ./fb-database
+        target: /database
+      - type: bind
+        source: ${FB_ROOT_PATH:?set FB_ROOT_PATH in .env}
+        target: /srv
