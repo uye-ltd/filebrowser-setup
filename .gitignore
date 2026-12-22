@@ -1,0 +1,5 @@
+.env
+.claude/settings*
+.DS_Store
+.idea/
+fb-database/
